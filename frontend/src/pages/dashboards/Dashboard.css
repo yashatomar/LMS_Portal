@@ -1,0 +1,144 @@
+/* --- CONTAINER & LAYOUT --- */
+.dashboard-container {
+  padding: 80px 5% 50px 5%; /* Top padding for fixed navbars */
+  max-width: 1400px;
+  margin: 0 auto;
+  min-height: 100vh;
+  background-color: #f8f9fb;
+}
+
+/* --- HEADER --- */
+.dashboard-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 2.5rem;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.dashboard-header h1 {
+  font-size: 1.8rem;
+  font-weight: 800;
+  color: #1a1a1a;
+}
+
+/* --- STATS ROW (Responsive Grid) --- */
+.stats-row {
+  display: grid;
+  /* Adjusts from 3 columns to 1 column automatically on mobile */
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); 
+  gap: 1.5rem;
+  margin-bottom: 3rem;
+}
+
+.stat-card {
+  border: 1px solid rgba(0, 0, 0, 0.05);
+  padding: 1.5rem;
+  background: #ffffff;
+  border-radius: 16px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.stat-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 30px rgba(0, 123, 255, 0.1);
+}
+
+.stat-card label { 
+  font-size: 0.85rem; 
+  color: #6c757d; 
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.stat-card h2 { 
+  margin: 0.5rem 0 0; 
+  font-size: 2.2rem; 
+  color: #007bff; /* Consistent with your primary brand color */
+  font-weight: 800;
+}
+
+/* --- TABLE SECTION --- */
+.table-wrapper {
+  background: #fff;
+  border-radius: 16px;
+  padding: 1.5rem;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
+  overflow-x: auto; /* Crucial for mobile viewing */
+}
+
+.dashboard-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 1rem;
+  min-width: 600px; /* Prevents text squishing on small screens */
+}
+
+.dashboard-table th { 
+  background: #fdfdfd; 
+  color: #444;
+  font-weight: 600;
+  text-align: left;
+  padding: 1.2rem;
+  border-bottom: 2px solid #f0f0f0;
+}
+
+.dashboard-table td {
+  padding: 1.2rem;
+  border-bottom: 1px solid #f8f8f8;
+  color: #555;
+  font-size: 0.95rem;
+}
+
+.dashboard-table tr:hover {
+  background-color: #fafafa;
+}
+
+/* --- BUTTONS --- */
+.btn-primary {
+  background: linear-gradient(135deg, #007bff, #0056b3);
+  color: #fff;
+  padding: 0.8rem 1.8rem;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: opacity 0.2s;
+}
+
+.btn-secondary {
+  background: #fff;
+  border: 1px solid #dee2e6;
+  color: #333;
+  padding: 0.8rem 1.8rem;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: all 0.2s;
+}
+
+.btn-secondary:hover {
+  background: #f8f9fa;
+  border-color: #adb5bd;
+}
+
+/* --- MOBILE OPTIMIZATIONS --- */
+@media (max-width: 768px) {
+  .dashboard-container {
+    padding: 100px 15px 30px 15px;
+  }
+  
+  .dashboard-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  
+  .btn-primary, .btn-secondary {
+    width: 100%;
+    margin-bottom: 0.5rem;
+    text-align: center;
+  }
+}

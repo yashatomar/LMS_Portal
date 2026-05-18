@@ -1,0 +1,202 @@
+/* --- Discovery Container --- */
+.discovery-container {
+    padding: 60px 5%; 
+    background-color: #f8fafc; /* Light slate background */
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* Header Text Styling */
+.discovery-header {
+    text-align: center;
+    margin-bottom: 50px;
+}
+
+.discovery-header h1 {
+    font-size: 2.8rem;
+    font-weight: 800;
+    color: #0f172a;
+    margin-bottom: 8px;
+}
+
+
+
+/* --- Search Bar: Centered --- */
+.search-bar-neo {
+    display: flex;
+    align-items: center;
+    background: #ffffff;
+    padding: 14px 24px;
+    border-radius: 14px;
+    border: 1px solid #e2e8f0;
+    width: 100%;
+    max-width: 550px;
+    margin: 30px auto 0;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.03);
+    transition: all 0.3s ease;
+}
+
+.search-bar-neo:focus-within {
+    border-color: #4f46e5;
+    box-shadow: 0 10px 20px rgba(79, 70, 229, 0.08);
+    transform: translateY(-2px);
+}
+
+.search-bar-neo input {
+    border: none;
+    outline: none;
+    width: 100%;
+    margin-left: 12px;
+    font-size: 1rem;
+    color: #1e293b;
+}
+
+/* --- Course Card: Professional Structure --- */
+.course-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 30px;
+    width: 100%;
+    max-width: 1200px;
+}
+
+.course-card-neo {
+    background: #ffffff;
+    border-radius: 16px;
+    border: 1px solid #e2e8f0;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.course-card-neo:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+}
+
+/* NEW: Thumbnail Area */
+.card-image {
+    width: 100%;
+    height: 170px;
+    background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: filter 0.3s;
+}
+
+.course-card-neo:hover .card-image {
+    filter: brightness(1.1);
+}
+
+.image-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(0,0,0,0.05);
+}
+
+/* Card Body */
+.card-body {
+    padding: 24px;
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.card-tag {
+    background: #f1f5f9;
+    color: #4f46e5;
+    font-size: 0.7rem;
+    font-weight: 800;
+    padding: 4px 10px;
+    border-radius: 6px;
+    text-transform: uppercase;
+    width: fit-content;
+    margin-bottom: 12px;
+}
+
+.course-card-neo h3 {
+    font-size: 1.35rem;
+    font-weight: 700;
+    color: #0f172a;
+    margin-bottom: 10px;
+    line-height: 1.4;
+}
+
+.instructor-info {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    color: #64748b;
+    font-size: 0.85rem;
+    margin-bottom: 15px;
+}
+
+.course-brief {
+    font-size: 0.9rem;
+    color: #475569;
+    line-height: 1.6;
+    margin: 0;
+}
+
+/* Footer Section */
+.card-footer {
+    padding: 18px 24px;
+    background: #f8fafc;
+    border-top: 1px solid #f1f5f9;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.price-container {
+    display: flex;
+    align-items: center;
+    color: #0f172a;
+    font-weight: 800;
+}
+
+.price-tag {
+    font-size: 1.2rem;
+    margin-left: 2px;
+}
+
+.btn-enroll-neo {
+    background: #4f46e5;
+    color: white;
+    border: none;
+    padding: 10px 18px;
+    border-radius: 8px;
+    font-weight: 700;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.btn-enroll-neo:hover {
+    background: #4338ca;
+}
+
+/* Loader Styling */
+.loader-container {
+    height: 70vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    color: #4f46e5;
+}
+
+.spinner {
+    animation: spin 1s linear infinite;
+    margin-bottom: 15px;
+}
+
+@keyframes spin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}

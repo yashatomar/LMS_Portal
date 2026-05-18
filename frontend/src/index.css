@@ -1,0 +1,63 @@
+:root {
+  /* ... keep your existing variables ... */
+  --text: #6b6375;
+  --text-h: #08060d;
+  --bg: #fff;
+  /* ... etc ... */
+
+  /* Ensure the font scales properly without breaking layout */
+  font-size: 18px;
+  line-height: 145%;
+  
+  @media (max-width: 1024px) {
+    font-size: 16px;
+  }
+}
+
+/* 1. RESET BODY */
+body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  background: var(--bg);
+}
+
+/* 2. UPDATE ROOT FOR FULL SCREEN */
+#root {
+  /* REMOVED: width: 1126px */
+  width: 100%; 
+  min-height: 100vh; /* Use vh for better laptop support */
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  text-align: center;
+  /* REMOVED: border-inline (to remove the side lines on laptop) */
+}
+
+/* 3. RESPONSIVE TYPOGRAPHY */
+h1 {
+  /* Use clamp so it's huge on laptops but fits on phones */
+  font-size: clamp(32px, 8vw, 56px); 
+  letter-spacing: -0.03em;
+  margin: 40px 0;
+  padding: 0 20px;
+}
+
+h2 {
+  font-size: clamp(20px, 4vw, 24px);
+  margin: 0 0 12px;
+}
+
+/* 4. CONTENT WRAPPER HELPER */
+/* Use this class for sections that need to be centered but allow the background to be full width */
+.container {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* 5. DARK MODE FIXES */
+@media (prefers-color-scheme: dark) {
+  /* ... keep your existing dark variables ... */
+}
